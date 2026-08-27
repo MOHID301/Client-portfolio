@@ -39,6 +39,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
@@ -2036,5 +2037,445 @@ textarea:focus-visible {
     51%,
     100% {
         opacity: 0;
+    }
+}
+
+/* =========================================================
+   BRANDS / COMPANY LOGOS
+   CONTINUOUS HORIZONTAL MARQUEE
+========================================================= */
+/* =========================================================
+   BRANDS & CLIENTS — CONTINUOUS LOGO MARQUEE
+========================================================= */
+
+.platforms {
+    overflow: hidden;
+}
+
+
+/* The visible window */
+
+.brands-marquee {
+    width: 100%;
+    overflow: hidden;
+
+    position: relative;
+
+    margin-top: 3rem;
+
+    padding: 1.5rem 0;
+}
+
+
+/* Moving row */
+
+.brands-track {
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    flex-wrap: nowrap !important;
+
+    align-items: center;
+
+    width: max-content;
+
+    gap: 70px;
+
+    animation: brandsMoving 35s linear infinite;
+
+    will-change: transform;
+}
+
+
+/* Each logo */
+
+.brands-track .company-logo {
+    flex: 0 0 auto !important;
+
+    width: 150px !important;
+    height: 80px !important;
+
+    min-width: 150px;
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    border-radius: 0 !important;
+
+    opacity: 0.6;
+
+    transform: none;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Logo image */
+
+.brands-track .company-logo img {
+    display: block;
+
+    width: auto !important;
+    height: auto !important;
+
+    max-width: 140px !important;
+    max-height: 55px !important;
+
+    object-fit: contain;
+
+    opacity: 0.85;
+
+    /*
+       Remove this line if your PNG logos
+       already look correct on the dark background.
+    */
+    filter: brightness(0) invert(1);
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+
+/* Hover */
+
+.brands-track .company-logo:hover {
+    opacity: 1;
+
+    transform: translateY(-4px) !important;
+}
+
+.brands-track .company-logo:hover img {
+    opacity: 1;
+
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   CONTINUOUS ANIMATION
+========================================================= */
+
+@keyframes brandsMoving {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* Pause on hover */
+
+.brands-marquee:hover .brands-track {
+    animation-play-state: paused;
+}
+
+
+/* =========================================================
+   FADED EDGES
+========================================================= */
+
+.brands-marquee::before,
+.brands-marquee::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 100px;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+
+.brands-marquee::before {
+    left: 0;
+
+    background: linear-gradient(
+        to right,
+        var(--bg),
+        transparent
+    );
+}
+
+
+.brands-marquee::after {
+    right: 0;
+
+    background: linear-gradient(
+        to left,
+        var(--bg),
+        transparent
+    );
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .brands-track {
+        gap: 50px;
+
+        animation-duration: 30s;
+    }
+
+    .brands-track .company-logo {
+        width: 125px !important;
+        min-width: 125px;
+
+        height: 70px !important;
+    }
+
+    .brands-track .company-logo img {
+        max-width: 115px !important;
+        max-height: 45px !important;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .brands-track {
+        gap: 35px;
+
+        animation-duration: 25s;
+    }
+
+    .brands-track .company-logo {
+        width: 105px !important;
+        min-width: 105px;
+
+        height: 60px !important;
+    }
+
+    .brands-track .company-logo img {
+        max-width: 95px !important;
+        max-height: 40px !important;
+    }
+
+    .brands-marquee::before,
+    .brands-marquee::after {
+        width: 50px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .brands-track {
+        animation: none !important;
+
+        transform: none !important;
+    }
+
+}
+/* =========================================================
+   FLOATING HERO PHOTO
+========================================================= */
+
+.hero-photo-wrapper {
+    animation: floatingPhoto 4s ease-in-out infinite;
+    will-change: transform;
+}
+
+
+/* Gentle floating movement */
+
+@keyframes floatingPhoto {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Keep the photo itself stable */
+
+.hero-photo {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Make sure image fills the photo frame nicely */
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+/* =========================================================
+   CUSTOM CURSOR
+========================================================= */
+
+* {
+    cursor: none !important;
+}
+
+.custom-cursor {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 999999;
+}
+
+
+/* =========================================================
+   INNER DOT
+========================================================= */
+
+.cursor-dot {
+    position: fixed;
+
+    width: 6px;
+    height: 6px;
+
+    background: var(--gold);
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 1000000;
+
+    transition:
+        width 0.2s ease,
+        height 0.2s ease,
+        background 0.2s ease;
+}
+
+
+/* =========================================================
+   OUTER RING
+========================================================= */
+
+.cursor-ring {
+    position: fixed;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 999999;
+
+    transition:
+        width 0.25s var(--ease),
+        height 0.25s var(--ease),
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.custom-cursor.cursor-hover .cursor-ring {
+    width: 48px;
+    height: 48px;
+
+    border-color: var(--gold-bright);
+
+    background: rgba(216, 163, 78, 0.08);
+}
+
+.custom-cursor.cursor-hover .cursor-dot {
+    width: 8px;
+    height: 8px;
+
+    background: var(--gold-bright);
+}
+
+
+/* =========================================================
+   CLICK
+========================================================= */
+
+.custom-cursor.cursor-click .cursor-ring {
+    width: 24px;
+    height: 24px;
+
+    background: rgba(216, 163, 78, 0.15);
+}
+
+.custom-cursor.cursor-click .cursor-dot {
+    width: 9px;
+    height: 9px;
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+
+@media (hover: none), (pointer: coarse) {
+
+    * {
+        cursor: auto !important;
+    }
+
+    .custom-cursor {
+        display: none;
     }
 }

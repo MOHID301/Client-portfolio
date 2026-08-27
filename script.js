@@ -467,3 +467,102 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(typeWriter, 800);
 
 });
+/* =========================================================
+   CUSTOM CURSOR
+   Dot + Smooth Ring + Hover + Click
+========================================================= */
+
+const customCursor = document.querySelector(".custom-cursor");
+const cursorDot = document.querySelector(".cursor-dot");
+const cursorRing = document.querySelector(".cursor-ring");
+
+if (customCursor && cursorDot && cursorRing) {
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+
+    /* =====================================================
+       MOUSE MOVEMENT
+    ===================================================== */
+
+    document.addEventListener("mousemove", (e) => {
+
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        /* Small dot follows instantly */
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+
+    });
+
+
+    /* =====================================================
+       SMOOTH OUTER RING
+    ===================================================== */
+
+    function animateCursor() {
+
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
+
+        cursorRing.style.left = `${ringX}px`;
+        cursorRing.style.top = `${ringY}px`;
+
+        requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+
+    /* =====================================================
+       CLICKABLE ELEMENTS
+    ===================================================== */
+
+    const interactiveElements = document.querySelectorAll(
+        "a, button, input, textarea, select, .skill-card, .company-logo"
+    );
+
+
+    /* =====================================================
+       HOVER EFFECT
+    ===================================================== */
+
+    interactiveElements.forEach((element) => {
+
+        element.addEventListener("mouseenter", () => {
+
+            customCursor.classList.add("cursor-hover");
+
+        });
+
+        element.addEventListener("mouseleave", () => {
+
+            customCursor.classList.remove("cursor-hover");
+
+        });
+
+    });
+
+
+    /* =====================================================
+       CLICK EFFECT
+    ===================================================== */
+
+    document.addEventListener("mousedown", () => {
+
+        customCursor.classList.add("cursor-click");
+
+    });
+
+    document.addEventListener("mouseup", () => {
+
+        customCursor.classList.remove("cursor-click");
+
+    });
+
+}
