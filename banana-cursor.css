@@ -1,0 +1,29 @@
+/* Banana cursor: style.css के बाद link करें */
+.custom-cursor .cursor-ring { display: none; }
+
+.custom-cursor .cursor-dot {
+    width: 42px;
+    height: 42px;
+    border-radius: 0;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2048%2048%22%20stroke%3D%22%235a3d10%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23ffd93b%22%20d%3D%22M7%208C8%2027%2022%2042%2041%2043c5%200%205-6%201-8C28%2031%2018%2021%2013%207z%22/%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23c99a12%22%20d%3D%22M11%2012c3%2013%2014%2024%2030%2027%22/%3E%3Cpath%20fill%3D%22%237a5a1e%22%20d%3D%22M7%208L5%203l6-1%202%205z%22/%3E%3C/svg%3E") center / contain no-repeat;
+    transform: translate(-6px, -4px); /* डंठल वाला सिरा = click point */
+    transition: none;
+}
+
+/* hover: छिला हुआ banana */
+.custom-cursor.cursor-hover .cursor-dot {
+    width: 56px;
+    height: 56px;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2048%2048%22%20stroke%3D%22%235a3d10%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23fff3c4%22%20d%3D%22M18%2029V11C18%202%2030%202%2030%2011v18z%22/%3E%3Cpath%20fill%3D%22%23ffd93b%22%20d%3D%22M17%2025l7%206%207-6c2%209-1%2017-4%2020h-6c-3-3-6-11-4-20z%22/%3E%3Cpath%20fill%3D%22%23ffe36e%22%20d%3D%22M18%2025C11%2018%202%2022%203%2037c4-8%209-5%2019%203z%22/%3E%3Cpath%20fill%3D%22%23ffe36e%22%20d%3D%22M30%2025c7-7%2016-3%2015%2012-4-8-9-5-19%203z%22/%3E%3Cpath%20fill%3D%22%237a5a1e%22%20d%3D%22M21%2045h6v2h-6z%22/%3E%3C/svg%3E") center / contain no-repeat;
+    transform: translate(-50%, -10%);
+    animation: peelPop 0.25s ease-out;
+}
+
+/* click: हल्का सा दबना */
+.custom-cursor.cursor-click .cursor-dot { width: 36px; height: 36px; }
+.custom-cursor.cursor-hover.cursor-click .cursor-dot { width: 48px; height: 48px; }
+
+@keyframes peelPop {
+    from { scale: 0.6; rotate: -20deg; }
+    to   { scale: 1; rotate: 0deg; }
+}

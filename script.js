@@ -208,54 +208,64 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 
 /* ==========================================
-   CONTACT FORM
+   CONTACT FORM (WEB3FORMS)
 ========================================== */
 
-const contactForm =
-    document.getElementById("contactForm");
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+const submitButton = contactForm.querySelector(".submit-button");
 
-const formMessage =
-    document.getElementById("formMessage");
+const ACCESS_KEY = "6430aa62-755f-426f-9ca3-a7fea383ff0c";
 
-
-contactForm.addEventListener("submit", event => {
+contactForm.addEventListener("submit", async event => {
 
     event.preventDefault();
 
-    const name =
-        document.getElementById("name").value.trim();
-
-    const email =
-        document.getElementById("email").value.trim();
-
-    const message =
-        document.getElementById("message").value.trim();
-
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
 
     if (!name || !email || !message) {
-
-        formMessage.textContent =
-            "Please complete all fields.";
-
+        formMessage.textContent = "Please complete all fields.";
         return;
-
     }
 
+    submitButton.disabled = true;
+    formMessage.textContent = "Sending...";
 
-    /*
-       This clone intentionally has no backend.
+    try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                access_key: ACCESS_KEY,
+                subject: `Portfolio message from ${name}`,
+                name,
+                email,
+                message
+            })
+        });
 
-       Instead of sending the form to a server,
-       we simply show a success message.
-    */
+        const result = await response.json();
 
-    formMessage.textContent =
-        "Thanks! Your message is ready to be sent.";
+        if (!result.success) {
+            throw new Error(result.message);
+        }
 
-    contactForm.reset();
+        formMessage.textContent = "Message sent successfully!";
+        contactForm.reset();
+
+    } catch (error) {
+        console.error(error);
+        formMessage.textContent = "Message not sent. Please try again.";
+    } finally {
+        submitButton.disabled = false;
+    }
 
 });
-
 
 /* ==========================================
    CURRENT YEAR
@@ -526,6 +536,7 @@ if (customCursor && cursorDot && cursorRing) {
     const interactiveElements = document.querySelectorAll(
         "a, button, input, textarea, select, .skill-card, .company-logo"
     );
+    
 
 
     /* =====================================================
